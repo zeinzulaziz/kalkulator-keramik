@@ -63,7 +63,13 @@ const els = {
   dataSourceLabel: el("dataSourceLabel"),
   lastUpdatedLabel: el("lastUpdatedLabel"),
   toast: el("toast"),
-  toastMessage: el("toastMessage")
+  toastMessage: el("toastMessage"),
+  openJsonModalBtn: el("openJsonModalBtn"),
+  jsonModal: el("jsonModal"),
+  closeJsonModalBtn: el("closeJsonModalBtn"),
+  jsonPreviewContent: el("jsonPreviewContent"),
+  copyJsonBtn: el("copyJsonBtn"),
+  marketLinks: [...document.querySelectorAll("[data-marketplace]")]
 };
 
 let DATA = FALLBACK_DATA;
@@ -113,6 +119,7 @@ function initDropdownKeramik() {
     if (item.id === DEFAULTS.ukuranId) opt.selected = true;
     els.selectKeramik.appendChild(opt);
   }
+  els.jsonPreviewContent.textContent = JSON.stringify(DATA, null, 2);
 }
 
 function renderSpecInfo(keramik) {
@@ -152,8 +159,8 @@ function renderShoppingChecklist(data) {
       sub: "Pilih warna nat yang senada dengan motif dasar keramik."
     },
     {
-      judul: "1 Pak Tile Spacer / Nat Plastik (1.5 mm s.d. 2 mm)",
-      sub: "Opsional. Sangat membantu agar garis pertemuan antar keramik lurus seragam."
+      judul: "1 Pak Tile Spacer / Nat Plastik (1.5 mm – 2 mm)",
+      sub: "Opsional — sangat membantu agar garis pertemuan antar keramik lurus seragam."
     }
   ];
   els.shoppingChecklist.replaceChildren();
@@ -177,7 +184,7 @@ function renderShoppingChecklist(data) {
   els.checklistEmpty.hidden = data.totalDus > 0;
 
   teksDaftarBelanjaTerakhir = [
-    "DAFTAR BELANJA KERAMIK & MATERIAL",
+    "📋 *DAFTAR BELANJA KERAMIK & MATERIAL*",
     "Ukuran Ruangan: " + data.panjang + "m x " + data.lebar + "m (" + formatDesimal(data.luasBersih) + " m\u00b2)",
     "----------------------------------------",
     "1. Keramik " + data.keramikLabel + ": *" + data.totalDus + " dus* (" + data.totalKeping + " keping, cadangan " + data.persenWaste + "%)",
@@ -185,8 +192,8 @@ function renderShoppingChecklist(data) {
     "3. Tepung Pengisi Nat (1 kg): *" + data.jumlahBksNat + " bungkus*",
     "4. Tile Spacer 1.5mm/2mm: *1 pak* (opsional)",
     "----------------------------------------",
-    "Estimasi Total Material: *" + data.totalBiayaText.replace(/\u00a0/g, " ") + "*",
-    "Catatan Toko: Cek kode produksi/seri bakar kardus harus sama semua."
+    "💰 Estimasi Total Material: *" + data.totalBiayaText.replace(/\u00a0/g, " ") + "*",
+    "⚠️ Catatan Toko: Cek kode produksi/seri bakar kardus harus sama semua."
   ].join("\n");
 }
 
@@ -299,6 +306,7 @@ async function salinTeks(teks) {
   textarea.style.top = "0";
   textarea.style.left = "0";
   textarea.style.opacity = "0";
+  textarea.style.fontSize = "16px";
   document.body.appendChild(textarea);
   textarea.focus();
   textarea.select();
@@ -334,6 +342,34 @@ els.inputHargaManual.addEventListener("input", hitungKebutuhan);
 for (const radio of els.radios) radio.addEventListener("change", hitungKebutuhan);
 els.btnModePasar.addEventListener("click", () => setModeHarga("pasar"));
 els.btnModeManual.addEventListener("click", () => setModeHarga("manual"));
+
+els.openJsonModalBtn.addEventListener("click", () => {
+  els.jsonModal.showModal();
+});
+
+els.closeJsonModalBtn.addEventListener("click", () => {
+  els.jsonModal.close();
+});
+
+els.jsonModal.addEventListener("click", (event) => {
+  if (event.target === els.jsonModal) els.jsonModal.close();
+});
+
+els.copyJsonBtn.addEventListener("click", async () => {
+  let berhasil = false;
+  try {
+    berhasil = await salinTeks(JSON.stringify(DATA, null, 2));
+  } catch {
+    berhasil = false;
+  }
+  showToast(berhasil ? "Struktur JSON berhasil disalin!" : "Gagal menyalin JSON.");
+});
+
+for (const link of els.marketLinks) {
+  link.addEventListener("click", () => {
+    showToast("Simulasi tautan afiliasi: " + link.dataset.marketplace);
+  });
+}
 
 els.copyChecklistBtn.addEventListener("click", async () => {
   let berhasil = false;

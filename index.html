@@ -22,14 +22,22 @@
           <h1 class="brand-title">Kalkulator Keramik &amp; Estimasi Biaya</h1>
         </div>
       </div>
+      <button id="openJsonModalBtn" type="button" class="btn-json" aria-label="Lihat Data JSON">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        <span class="btn-json-label">Lihat Data JSON</span>
+      </button>
     </div>
   </header>
 
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <h2>Hitung kebutuhan keramik tanpa takut kurang atau boros</h2>
-        <p>Hitung jumlah dus keramik beserta cadangan potongan, semen perekat (mortar), dan tepung nat. Pakai referensi harga pasar, atau masukkan harga dari survei toko Anda sendiri.</p>
+        <div class="trust-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Rumus Terverifikasi Praktik Tukang Lapangan</span>
+        </div>
+        <h2>Hitung Kebutuhan Keramik Tanpa Takut Kurang atau Boros</h2>
+        <p>Otomatis menghitung jumlah dus keramik beserta cadangan potongan, semen perekat (mortar), dan tepung nat—lengkap dengan referensi harga pasar maupun input harga survei toko Anda sendiri.</p>
         <img class="hero-tiles" src="assets/keramik-unsplash.webp" width="800" height="300" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
       </div>
       <div class="hero-meta" aria-label="Sumber referensi harga">
@@ -56,13 +64,13 @@
 
           <div class="field-grid">
             <div class="field">
-              <label for="inputPanjang">Panjang Ruangan (m) <span aria-hidden="true">*</span></label>
+              <label for="inputPanjang">Panjang Ruangan (m)</label>
               <div class="input-wrap">
                 <input type="number" id="inputPanjang" name="panjang" value="4" min="0.1" step="0.1" inputmode="decimal" autocomplete="off" required aria-describedby="hintDimensi errorDimensi" />
               </div>
             </div>
             <div class="field">
-              <label for="inputLebar">Lebar Ruangan (m) <span aria-hidden="true">*</span></label>
+              <label for="inputLebar">Lebar Ruangan (m)</label>
               <div class="input-wrap">
                 <input type="number" id="inputLebar" name="lebar" value="3" min="0.1" step="0.1" inputmode="decimal" autocomplete="off" required aria-describedby="hintDimensi errorDimensi" />
               </div>
@@ -84,7 +92,7 @@
             <div id="specKeramikInfo" class="spec-info" aria-live="polite"></div>
           </div>
 
-          <fieldset class="field" style="margin-top:24px">
+          <fieldset class="field field-pola">
             <legend>Pola Pemasangan (Cadangan Potong &amp; Pecah)</legend>
             <div class="radio-grid">
               <label class="radio-card">
@@ -98,7 +106,7 @@
                 <input type="radio" name="polaPasang" value="0.10" />
                 <span>
                   <span class="radio-title">Diagonal / Sudut (+10%)</span>
-                  <span class="radio-desc">Pola miring atau banyak tiang dan lekukan dinding.</span>
+                  <span class="radio-desc">Pola miring atau banyak tiang/lekukan dinding.</span>
                 </span>
               </label>
             </div>
@@ -122,10 +130,10 @@
           <div id="panelModePasar" class="price-panel">
             <div class="price-panel-row">
               <span>Referensi Harga per Dus:</span>
-              <span class="price-panel-tag">Min s.d. Max Pasar</span>
+              <span class="price-panel-tag">Min – Max Pasar</span>
             </div>
             <div id="displayRentangHargaDus" class="price-panel-value">0</div>
-            <p class="hint">Harga bervariasi tergantung merek (Mulia, Roman, Platinum, dll.) dan motif permukaan.</p>
+            <p class="hint">*Harga bervariasi tergantung merek (Mulia, Roman, Platinum, dll.) dan motif permukaan.</p>
           </div>
 
           <div id="panelModeManual" class="price-panel" hidden>
@@ -135,7 +143,7 @@
                 <span class="input-prefix" aria-hidden="true">Rp</span>
                 <input type="number" id="inputHargaManual" name="hargaManual" value="75000" min="1000" step="1000" inputmode="numeric" autocomplete="off" placeholder="Contoh: 75000" aria-describedby="hintHargaManual" />
               </div>
-              <p id="hintHargaManual" class="hint">Masukkan harga per dus dari toko bangunan langganan untuk rincian total biaya pasti pada keramik.</p>
+              <p id="hintHargaManual" class="hint">Masukkan harga per dus dari toko bangunan langganan untuk mendapatkan rincian total biaya pasti.</p>
             </div>
           </div>
         </section>
@@ -194,7 +202,7 @@
                   <tr>
                     <td>
                       <div class="td-title">Semen Instan Perekat (Mortar)</div>
-                      <div class="td-sub">Kemasan 40 kg (Rp 110rb s.d. 125rb/sak)</div>
+                      <div class="td-sub">Kemasan 40 kg (Rp 110rb – 125rb/sak)</div>
                     </td>
                     <td id="tblVolMortar">0</td>
                     <td id="tblBiayaMortar" class="num">0</td>
@@ -202,7 +210,7 @@
                   <tr>
                     <td>
                       <div class="td-title">Tepung Pengisi Nat Keramik</div>
-                      <div class="td-sub">Kemasan 1 kg (Rp 16rb s.d. 22rb/bks)</div>
+                      <div class="td-sub">Kemasan 1 kg (Rp 16rb – 22rb/bks)</div>
                     </td>
                     <td id="tblVolNat">0</td>
                     <td id="tblBiayaNat" class="num">0</td>
@@ -243,16 +251,31 @@
           </div>
           <div class="tool-grid">
             <div class="tool-card">
-              <div class="tool-title">Tile Leveling Spacer (1.5mm)</div>
-              <p>Membantu jarak nat lurus presisi dan permukaan keramik rata tidak njendul (tidak menonjol).</p>
+              <div>
+                <div class="tool-title">Tile Leveling Spacer (1.5mm)</div>
+                <p>Bikin jarak nat lurus presisi dan permukaan keramik rata tidak njendul.</p>
+              </div>
+              <button type="button" class="tool-link" data-marketplace="Tile Leveling Spacer">
+                <span>Cek Harga Marketplace</span><span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
             <div class="tool-card">
-              <div class="tool-title">Palu Karet Putih (Rubber Mallet)</div>
-              <p>Pakai karet putih agar tidak meninggalkan bekas noda hitam pada granit.</p>
+              <div>
+                <div class="tool-title">Palu Karet Putih (Rubber Mallet)</div>
+                <p>Wajib pakai karet putih agar tidak meninggalkan bekas noda hitam di granit.</p>
+              </div>
+              <button type="button" class="tool-link" data-marketplace="Palu Karet Putih">
+                <span>Cek Harga Marketplace</span><span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
             <div class="tool-card">
-              <div class="tool-title">Meteran Laser Digital 40m</div>
-              <p>Ukur luas ruangan sendirian dalam hitungan detik dengan akurasi milimeter.</p>
+              <div>
+                <div class="tool-title">Meteran Laser Digital 40m</div>
+                <p>Ukur luas ruangan sendirian dalam hitungan detik dengan akurasi milimeter.</p>
+              </div>
+              <button type="button" class="tool-link" data-marketplace="Meteran Laser Digital">
+                <span>Cek Harga Marketplace</span><span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
           </div>
         </section>
@@ -262,8 +285,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div><strong>Kalkulator Renovasi Lantai</strong>: situs statis (HTML, CSS, JavaScript, JSON) untuk GitHub Pages.</div>
-      <div>Estimasi bersifat panduan perencanaan material. Sesuaikan dengan kondisi lantai di lapangan.</div>
+      <div><strong>Kalkulator Renovasi Lantai</strong> — Arsitektur Statis (HTML + Vanilla JS + JSON). Siap deploy di Cloudflare Pages, Vercel, atau GitHub Pages.</div>
+      <div>Estimasi bersifat panduan perencanaan material; sesuaikan dengan kondisi kontur lantai di lapangan.</div>
     </div>
   </footer>
 
@@ -273,6 +296,23 @@
       <span id="toastMessage">Daftar belanja berhasil disalin!</span>
     </div>
   </div>
+
+  <dialog id="jsonModal" class="json-modal" aria-labelledby="jsonModalTitle">
+    <div class="json-modal-head">
+      <div>
+        <h2 id="jsonModalTitle">Struktur Data Master (data-keramik.json)</h2>
+        <p>Pisahkan objek ini ke file <code>data-keramik.json</code> saat deploy agar mudah diperbarui.</p>
+      </div>
+      <button id="closeJsonModalBtn" type="button" class="icon-btn" aria-label="Tutup data JSON">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <pre id="jsonPreviewContent" tabindex="0"></pre>
+    <div class="json-modal-foot">
+      <span>Tip: Gunakan hasil scraping Firecrawl untuk memperbarui rentang harga di sini.</span>
+      <button id="copyJsonBtn" type="button" class="btn-primary">Salin JSON</button>
+    </div>
+  </dialog>
 
   <script src="app.js" defer></script>
 </body>
