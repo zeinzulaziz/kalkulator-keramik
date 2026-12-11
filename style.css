@@ -221,8 +221,73 @@ tbody tr+tr{border-top:1px solid var(--line-soft)}
 }
 
 @media (max-width:639px){
-  table{min-width:0;font-size:12px}
-  th,td{padding:10px 12px}
-  th{white-space:normal}
+  .wrap{padding-inline:12px}
+  .header-inner{padding-block:10px}
+  .brand-mark{width:36px;height:36px;flex-basis:36px;border-radius:10px}
+  .brand-eyebrow{font-size:10px}
+  .brand-title{font-size:15px}
+  .hero-inner{padding-block:18px}
+  .hero-copy h2{font-size:22px}
+  .hero-copy p{font-size:13px;margin-top:6px}
+  .hero-meta{padding:12px 14px}
+  .hero-meta-value{font-size:13px}
+  .main{padding-block:16px 24px}
+  .layout{gap:16px}
+  .column-input,.column-result{gap:14px}
+  .card{padding:16px;border-radius:14px}
+  .card-head{padding-bottom:12px;margin-bottom:14px}
+  .card h3{font-size:15px}
+  .card-head-block p,.card-sub{font-size:11px;margin-top:3px}
+  .card-eyebrow{font-size:10px}
+  .btn-reset{font-size:11px;padding:8px 4px}
+  .field{margin-top:12px}
+  .field-grid{gap:10px}
+  label,legend{font-size:11px;margin-bottom:5px}
+  .hint{font-size:10.5px}
+  .area-bar{margin-top:12px;padding:8px 12px;font-size:13px}
+  .area-bar strong{font-size:15px}
+  .spec-info{font-size:11px;padding:6px 10px;margin-top:6px}
+  .radio-grid{gap:8px}
+  .radio-card{padding:10px 12px}
+  .radio-title{font-size:12px}
+  .radio-desc{font-size:11px}
+  .mode-toggle button{font-size:11px;padding:8px 6px}
+  .price-panel{padding:12px;margin-top:12px}
+  .price-panel-row{font-size:11px}
+  .price-panel-value{font-size:15px}
+  .result-total{padding:16px}
+  .result-total-label{font-size:11px}
+  .result-total-value{font-size:21px}
+  .result-total-note{font-size:11px}
+  .result-body{padding:14px 14px 16px;gap:12px}
+  .stat-grid{gap:10px}
+  .stat{padding:10px 12px}
+  .stat-label{font-size:11px}
+  .stat-value{font-size:19px;margin-top:2px}
+  .stat-unit{font-size:12px}
+  .stat-detail{font-size:11px;margin-top:2px}
+  table{min-width:0;font-size:12px;table-layout:fixed}
+  th,td{padding:8px 10px}
+  th{white-space:normal;font-size:11px}
+  thead th:nth-child(1){width:40%}
+  thead th:nth-child(2){width:17%}
+  thead th:nth-child(3){width:43%}
+  tbody td:nth-child(2){white-space:nowrap}
   .num{white-space:normal;overflow-wrap:anywhere}
+  .td-title{font-size:12px;line-height:1.35}
+  .td-strong{font-size:12px}
+  .td-sub{font-size:10.5px;line-height:1.4;margin-top:1px}
+  .tip-box{padding:10px 12px;font-size:11px;gap:10px;line-height:1.55}
+  .tip-icon{width:18px;height:18px;flex-basis:18px}
+  .btn-primary{font-size:12px;padding:9px 14px;min-height:42px}
+  .checklist{gap:8px}
+  .checklist li{padding:10px 12px}
+  .checklist .item-title{font-size:12.5px}
+  .checklist .item-sub{font-size:11px}
+  .tool-grid{gap:10px}
+  .tool-card{padding:12px}
+  .tool-card p{font-size:11px}
+  .site-footer{margin-top:0}
+  .footer-inner{padding-block:20px;font-size:11px}
+  .toast-box{font-size:12px;padding:10px 14px}
 }
