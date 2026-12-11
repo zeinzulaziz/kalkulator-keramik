@@ -72,7 +72,7 @@ let teksDaftarBelanjaTerakhir = "";
 let toastTimer = null;
 
 function formatRupiah(angka) {
-  return "Rp " + Math.round(angka).toLocaleString("id-ID");
+  return "Rp\u00a0" + Math.round(angka).toLocaleString("id-ID");
 }
 function formatDesimal(angka) {
   return Number(angka).toLocaleString("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -185,7 +185,7 @@ function renderShoppingChecklist(data) {
     "3. Tepung Pengisi Nat (1 kg): *" + data.jumlahBksNat + " bungkus*",
     "4. Tile Spacer 1.5mm/2mm: *1 pak* (opsional)",
     "----------------------------------------",
-    "Estimasi Total Material: *" + data.totalBiayaText + "*",
+    "Estimasi Total Material: *" + data.totalBiayaText.replace(/\u00a0/g, " ") + "*",
     "Catatan Toko: Cek kode produksi/seri bakar kardus harus sama semua."
   ].join("\n");
 }
@@ -207,7 +207,7 @@ function hitungKebutuhan() {
   const luasBersih = panjang * lebar;
   const keramik = DATA.ukuran_keramik.find((k) => k.id === els.selectKeramik.value) || DATA.ukuran_keramik[0];
   renderSpecInfo(keramik);
-  els.displayRentangHargaDus.textContent = formatRupiah(keramik.harga_min) + " \u2013 " + formatRupiah(keramik.harga_max) + " / dus";
+  els.displayRentangHargaDus.textContent = formatRupiah(keramik.harga_min) + " \u2013\u00a0" + formatRupiah(keramik.harga_max) + " / dus";
 
   const checkedRadio = els.radios.find((r) => r.checked);
   const faktorWaste = checkedRadio ? parseFloat(checkedRadio.value) : DEFAULTS.waste;
@@ -235,14 +235,14 @@ function hitungKebutuhan() {
   if (modeHarga === "pasar") {
     const biayaKeramikMin = totalDus * keramik.harga_min;
     const biayaKeramikMax = totalDus * keramik.harga_max;
-    biayaKeramikText = formatRupiah(biayaKeramikMin) + " \u2013 " + formatRupiah(biayaKeramikMax);
-    totalBiayaText = formatRupiah(biayaKeramikMin + biayaMortarMin + biayaNatMin) + " \u2013 " + formatRupiah(biayaKeramikMax + biayaMortarMax + biayaNatMax);
+    biayaKeramikText = formatRupiah(biayaKeramikMin) + " \u2013\u00a0" + formatRupiah(biayaKeramikMax);
+    totalBiayaText = formatRupiah(biayaKeramikMin + biayaMortarMin + biayaNatMin) + " \u2013\u00a0" + formatRupiah(biayaKeramikMax + biayaMortarMax + biayaNatMax);
     els.badgeModeHarga.textContent = "Mode Rentang Pasar";
   } else {
     const hargaManual = Math.max(0, parseFloat(els.inputHargaManual.value) || 0);
     const biayaKeramikPasti = totalDus * hargaManual;
     biayaKeramikText = formatRupiah(biayaKeramikPasti) + " (Pasti)";
-    totalBiayaText = formatRupiah(biayaKeramikPasti + biayaMortarMin + biayaNatMin) + " \u2013 " + formatRupiah(biayaKeramikPasti + biayaMortarMax + biayaNatMax);
+    totalBiayaText = formatRupiah(biayaKeramikPasti + biayaMortarMin + biayaNatMin) + " \u2013\u00a0" + formatRupiah(biayaKeramikPasti + biayaMortarMax + biayaNatMax);
     els.badgeModeHarga.textContent = "Manual: " + formatRupiah(hargaManual) + "/dus";
   }
 
@@ -260,9 +260,9 @@ function hitungKebutuhan() {
   els.tblVolKeramik.textContent = totalDus + " dus";
   els.tblBiayaKeramik.textContent = biayaKeramikText;
   els.tblVolMortar.textContent = jumlahSakMortar + " sak";
-  els.tblBiayaMortar.textContent = formatRupiah(biayaMortarMin) + " \u2013 " + formatRupiah(biayaMortarMax);
+  els.tblBiayaMortar.textContent = formatRupiah(biayaMortarMin) + " \u2013\u00a0" + formatRupiah(biayaMortarMax);
   els.tblVolNat.textContent = jumlahBksNat + " bks";
-  els.tblBiayaNat.textContent = formatRupiah(biayaNatMin) + " \u2013 " + formatRupiah(biayaNatMax);
+  els.tblBiayaNat.textContent = formatRupiah(biayaNatMin) + " \u2013\u00a0" + formatRupiah(biayaNatMax);
 
   renderShoppingChecklist({
     panjang, lebar, luasBersih,
@@ -291,8 +291,12 @@ function setModeHarga(mode) {
 
 async function salinTeks(teks) {
   if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(teks);
-    return;
+    try {
+      await navigator.clipboard.writeText(teks);
+      return;
+    } catch {
+      // Browser bisa menolak akses clipboard meski diakses lewat klik pengguna.
+    }
   }
   const textarea = document.createElement("textarea");
   textarea.value = teks;
