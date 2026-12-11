@@ -1,0 +1,57 @@
+{
+  "metadata": {
+    "last_updated": "Des 2026",
+    "sumber_referensi": "Katalog Ritel Bangunan & Standar AHSP",
+    "versi_rumus": "1.2-tukang-verified"
+  },
+  "ukuran_keramik": [
+    {
+      "id": "30x30",
+      "label": "30 x 30 cm (Teras / Kamar Mandi)",
+      "isi_per_dus": 11,
+      "luas_per_dus": 0.99,
+      "harga_min": 52000,
+      "harga_max": 70000
+    },
+    {
+      "id": "40x40",
+      "label": "40 x 40 cm (Ruang Standar)",
+      "isi_per_dus": 6,
+      "luas_per_dus": 0.96,
+      "harga_min": 58000,
+      "harga_max": 85000
+    },
+    {
+      "id": "50x50",
+      "label": "50 x 50 cm (Ruang Keluarga)",
+      "isi_per_dus": 4,
+      "luas_per_dus": 1.0,
+      "harga_min": 68000,
+      "harga_max": 95000
+    },
+    {
+      "id": "60x60",
+      "label": "60 x 60 cm (Granit / Ruang Utama)",
+      "isi_per_dus": 4,
+      "luas_per_dus": 1.44,
+      "harga_min": 115000,
+      "harga_max": 185000
+    }
+  ],
+  "material_pendamping": {
+    "mortar": {
+      "nama": "Semen Perekat Keramik (Mortar Instan)",
+      "kebutuhan_kg_per_m2": 5,
+      "berat_per_sak_kg": 40,
+      "harga_sak_min": 110000,
+      "harga_sak_max": 125000
+    },
+    "nat": {
+      "nama": "Tepung Pengisi Nat Keramik",
+      "kebutuhan_kg_per_dus": 0.25,
+      "berat_per_bungkus_kg": 1,
+      "harga_bks_min": 16000,
+      "harga_bks_max": 22000
+    }
+  }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator Keramik</title>
+  <meta name="description" content="Hitung kebutuhan keramik, semen perekat (mortar), dan tepung nat beserta estimasi biayanya untuk ruangan Anda." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23a14120'/%3E%3Cg fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='M4 9h16M4 15h16M9 4v16M15 4v16'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#kalkulator">Langsung ke kalkulator</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5zM14 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5zM4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4zM14 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4z"/></svg>
+        </span>
+        <div>
+          <span class="brand-eyebrow">Alat Hitung Renovasi</span>
+          <h1 class="brand-title">Kalkulator Keramik &amp; Estimasi Biaya</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h2>Hitung kebutuhan keramik tanpa takut kurang atau boros</h2>
+        <p>Hitung jumlah dus keramik beserta cadangan potongan, semen perekat (mortar), dan tepung nat. Pakai referensi harga pasar, atau masukkan harga dari survei toko Anda sendiri.</p>
+      </div>
+      <div class="hero-meta" aria-label="Sumber referensi harga">
+        <div class="hero-meta-label">Sumber Referensi Harga</div>
+        <div id="dataSourceLabel" class="hero-meta-value">Katalog Ritel &amp; Standar AHSP</div>
+        <div class="hero-meta-row">
+          <span>Pembaruan Data:</span>
+          <span id="lastUpdatedLabel" class="hero-meta-date">Des 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap main" id="kalkulator">
+    <form id="calcForm" class="layout" aria-labelledby="formHeading" novalidate>
+      <h2 id="formHeading" class="visually-hidden">Formulir kalkulator keramik</h2>
+
+      <div class="column-input">
+        <section class="card" aria-labelledby="headingUkuran">
+          <div class="card-head">
+            <h3 id="headingUkuran"><span class="step-badge" aria-hidden="true">1</span> Ukuran Ruangan &amp; Keramik</h3>
+            <button id="resetBtn" type="button" class="btn-reset">Reset Default</button>
+          </div>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="inputPanjang">Panjang Ruangan (m) <span aria-hidden="true">*</span></label>
+              <div class="input-wrap">
+                <input type="number" id="inputPanjang" name="panjang" value="4" min="0.1" step="0.1" inputmode="decimal" autocomplete="off" required aria-describedby="hintDimensi errorDimensi" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="inputLebar">Lebar Ruangan (m) <span aria-hidden="true">*</span></label>
+              <div class="input-wrap">
+                <input type="number" id="inputLebar" name="lebar" value="3" min="0.1" step="0.1" inputmode="decimal" autocomplete="off" required aria-describedby="hintDimensi errorDimensi" />
+              </div>
+            </div>
+          </div>
+          <p id="hintDimensi" class="hint">Dalam meter, boleh desimal. Contoh: 3,5</p>
+          <p id="errorDimensi" class="field-error" hidden>Isi panjang dan lebar dengan angka lebih dari 0.</p>
+
+          <div class="area-bar">
+            <span>Luas Bersih Lantai:</span>
+            <strong id="displayLuasBersih">0,00 m²</strong>
+          </div>
+
+          <div class="field">
+            <label for="selectKeramik">Ukuran &amp; Tipe Keramik / Granit</label>
+            <select id="selectKeramik" name="ukuranKeramik" aria-describedby="specKeramikInfo">
+              <!-- Diisi otomatis dari data-keramik.json -->
+            </select>
+            <div id="specKeramikInfo" class="spec-info" aria-live="polite"></div>
+          </div>
+
+          <fieldset class="field">
+            <legend>Pola Pemasangan (Cadangan Potong &amp; Pecah)</legend>
+            <div class="radio-grid">
+              <label class="radio-card">
+                <input type="radio" name="polaPasang" value="0.05" checked />
+                <span>
+                  <span class="radio-title">Lurus Standar (+5%)</span>
+                  <span class="radio-desc">Ruangan kotak normal, minim potongan sudut.</span>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="polaPasang" value="0.10" />
+                <span>
+                  <span class="radio-title">Diagonal / Sudut (+10%)</span>
+                  <span class="radio-desc">Pola miring atau banyak tiang dan lekukan dinding.</span>
+                </span>
+              </label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="card" aria-labelledby="headingHarga">
+          <div class="card-head card-head-block">
+            <h3 id="headingHarga"><span class="step-badge" aria-hidden="true">2</span> Mode Estimasi Harga Keramik</h3>
+            <p>Gunakan referensi rentang harga pasar atau masukkan harga pasti hasil survei toko bangunan Anda.</p>
+          </div>
+
+          <fieldset class="mode-fieldset">
+            <legend class="visually-hidden">Pilih mode harga</legend>
+            <div class="mode-toggle" role="group" aria-label="Mode harga">
+              <button type="button" id="btnModePasar" aria-pressed="true">Rentang Harga Pasar</button>
+              <button type="button" id="btnModeManual" aria-pressed="false">Input Harga Manual</button>
+            </div>
+          </fieldset>
+
+          <div id="panelModePasar" class="price-panel">
+            <div class="price-panel-row">
+              <span>Referensi Harga per Dus:</span>
+              <span class="price-panel-tag">Min s.d. Max Pasar</span>
+            </div>
+            <div id="displayRentangHargaDus" class="price-panel-value">0</div>
+            <p class="hint">Harga bervariasi tergantung merek (Mulia, Roman, Platinum, dll.) dan motif permukaan.</p>
+          </div>
+
+          <div id="panelModeManual" class="price-panel" hidden>
+            <div class="field">
+              <label for="inputHargaManual">Harga Keramik Pilihan Anda per Dus (Rp)</label>
+              <div class="input-wrap input-wrap-prefix">
+                <span class="input-prefix" aria-hidden="true">Rp</span>
+                <input type="number" id="inputHargaManual" name="hargaManual" value="75000" min="1000" step="1000" inputmode="numeric" autocomplete="off" placeholder="Contoh: 75000" aria-describedby="hintHargaManual" />
+              </div>
+              <p id="hintHargaManual" class="hint">Masukkan harga per dus dari toko bangunan langganan untuk rincian total biaya pasti pada keramik.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="column-result">
+        <section class="card result-card" aria-labelledby="headingHasil">
+          <div class="result-total">
+            <div class="result-total-row">
+              <span class="result-total-label">Estimasi Total Biaya Material</span>
+              <span id="badgeModeHarga" class="result-badge">Mode Rentang Pasar</span>
+            </div>
+            <h3 id="headingHasil" class="visually-hidden">Hasil perhitungan</h3>
+            <div id="displayTotalBiaya" class="result-total-value" aria-live="polite" aria-atomic="true">0</div>
+            <p class="result-total-note">Sudah termasuk keramik, cadangan potongan, semen perekat (mortar), dan tepung nat. <span>(Belum termasuk ongkos tukang)</span>.</p>
+          </div>
+
+          <div class="result-body">
+            <div class="stat-grid">
+              <div class="stat stat-accent">
+                <div class="stat-label">Kebutuhan Keramik</div>
+                <div class="stat-value"><span id="resJumlahDus">0</span> <span class="stat-unit">Dus</span></div>
+                <div id="resJumlahKeping" class="stat-detail">0</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Semen Perekat (Mortar)</div>
+                <div class="stat-value"><span id="resJumlahMortar">0</span> <span class="stat-unit">Sak (40 kg)</span></div>
+                <div id="resDetailMortar" class="stat-detail">0</div>
+              </div>
+              <div class="stat">
+                <div class="stat-label">Tepung Nat Keramik</div>
+                <div class="stat-value"><span id="resJumlahNat">0</span> <span class="stat-unit">Bungkus (1 kg)</span></div>
+                <div id="resDetailNat" class="stat-detail">0</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <caption class="visually-hidden">Rincian estimasi biaya per material</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Item Material</th>
+                    <th scope="col">Volume</th>
+                    <th scope="col" class="num">Estimasi Biaya</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div id="tblNamaKeramik" class="td-title">Keramik</div>
+                      <div id="tblCatatanWaste" class="td-sub">0</div>
+                    </td>
+                    <td id="tblVolKeramik">0</td>
+                    <td id="tblBiayaKeramik" class="num td-strong">0</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="td-title">Semen Instan Perekat (Mortar)</div>
+                      <div class="td-sub">Kemasan 40 kg (Rp 110rb s.d. 125rb/sak)</div>
+                    </td>
+                    <td id="tblVolMortar">0</td>
+                    <td id="tblBiayaMortar" class="num">0</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="td-title">Tepung Pengisi Nat Keramik</div>
+                      <div class="td-sub">Kemasan 1 kg (Rp 16rb s.d. 22rb/bks)</div>
+                    </td>
+                    <td id="tblVolNat">0</td>
+                    <td id="tblBiayaNat" class="num">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="tip-box">
+              <svg class="tip-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+              <p><strong>Tips Tukang Lapangan:</strong> Pastikan semua dus keramik yang dibeli memiliki <strong>kode produksi (tonality/seri bakar)</strong> yang sama di samping kardus agar warna lantai tidak belang saat terpasang.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="headingChecklist">
+          <div class="card-head card-head-actions">
+            <div>
+              <h3 id="headingChecklist">Checklist Belanja ke Toko Bangunan</h3>
+              <p class="card-sub">Centang barang yang sudah dibeli atau salin daftar untuk dikirim lewat WhatsApp.</p>
+            </div>
+            <button id="copyChecklistBtn" type="button" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Salin Daftar Belanja</span>
+            </button>
+          </div>
+          <ul id="shoppingChecklist" class="checklist"></ul>
+          <p id="checklistEmpty" class="empty-note" hidden>Belum ada daftar belanja. Naikkan ukuran ruangan sampai kebutuhan terhitung.</p>
+        </section>
+
+        <section class="card" aria-labelledby="headingAlat">
+          <div class="card-head card-head-actions">
+            <div>
+              <span class="card-eyebrow">Perlengkapan Pendukung</span>
+              <h3 id="headingAlat">Alat Bantu Pemasangan Keramik Rapi</h3>
+            </div>
+            <span class="tag">Rekomendasi Alat</span>
+          </div>
+          <div class="tool-grid">
+            <div class="tool-card">
+              <div class="tool-title">Tile Leveling Spacer (1.5mm)</div>
+              <p>Membantu jarak nat lurus presisi dan permukaan keramik rata tidak njendul (tidak menonjol).</p>
+            </div>
+            <div class="tool-card">
+              <div class="tool-title">Palu Karet Putih (Rubber Mallet)</div>
+              <p>Pakai karet putih agar tidak meninggalkan bekas noda hitam pada granit.</p>
+            </div>
+            <div class="tool-card">
+              <div class="tool-title">Meteran Laser Digital 40m</div>
+              <p>Ukur luas ruangan sendirian dalam hitungan detik dengan akurasi milimeter.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><strong>Kalkulator Renovasi Lantai</strong>: situs statis (HTML, CSS, JavaScript, JSON) untuk GitHub Pages.</div>
+      <div>Estimasi bersifat panduan perencanaan material. Sesuaikan dengan kondisi lantai di lapangan.</div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" hidden role="status" aria-live="polite">
+    <div class="toast-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
+      <span id="toastMessage">Daftar belanja berhasil disalin!</span>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
