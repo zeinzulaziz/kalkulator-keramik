@@ -36,4 +36,4 @@ Harga mortar dan nat selalu memakai rentang pasar. Harga keramik bisa memakai re
 ## Kredit gambar
 
 Foto lantai keramik bermotif marble di hero: Unsplash, https://unsplash.com/s/photos/ceramic-floor
-Lisensi: https://unsplash.com/license (boleh dipakai gratis untuk keperluan komersial dan nonkomersial, tanpa wajib mencantumkan atribusi).
+Lisensi: https://unsplash.com/license (boleh dipakai gratis untuk keperluan komersial dan nonkomersial, tanpa wajib mencantumkan atribusi). File disimpan sebagai WebP 800x300 agar ringan.
