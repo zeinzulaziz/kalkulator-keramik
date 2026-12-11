@@ -290,25 +290,36 @@ function setModeHarga(mode) {
 }
 
 async function salinTeks(teks) {
+  // jalankan dulu secara sinkron agar izin klik pengguna masih berlaku,
+  // sama seperti kode asli di Google Sites yang memakai execCommand.
+  const textarea = document.createElement("textarea");
+  textarea.value = teks;
+  textarea.readOnly = true;
+  textarea.style.position = "fixed";
+  textarea.style.top = "0";
+  textarea.style.left = "0";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  let berhasil = false;
+  try {
+    berhasil = document.execCommand("copy");
+  } catch {
+    berhasil = false;
+  }
+  textarea.remove();
+  if (berhasil) return true;
+
   if (navigator.clipboard && window.isSecureContext) {
     try {
       await navigator.clipboard.writeText(teks);
-      return;
+      return true;
     } catch {
-      // Browser bisa menolak akses clipboard meski diakses lewat klik pengguna.
+      // Clipboard API juga ditolak, pakai opsi salin manual.
     }
   }
-  const textarea = document.createElement("textarea");
-  textarea.value = teks;
-  textarea.style.position = "fixed";
-  textarea.style.opacity = "0";
-  document.body.appendChild(textarea);
-  textarea.select();
-  try {
-    document.execCommand("copy");
-  } finally {
-    textarea.remove();
-  }
+  return false;
 }
 
 // Prevent a plain form submit (Enter in a number field) from reloading the page.
@@ -325,12 +336,13 @@ els.btnModePasar.addEventListener("click", () => setModeHarga("pasar"));
 els.btnModeManual.addEventListener("click", () => setModeHarga("manual"));
 
 els.copyChecklistBtn.addEventListener("click", async () => {
+  let berhasil = false;
   try {
-    await salinTeks(teksDaftarBelanjaTerakhir);
-    showToast("Daftar belanja berhasil disalin! Siap ditempel ke WhatsApp.");
+    berhasil = await salinTeks(teksDaftarBelanjaTerakhir);
   } catch {
-    showToast("Gagal menyalin otomatis. Silakan salin manual.");
+    berhasil = false;
   }
+  showToast(berhasil ? "Daftar belanja berhasil disalin! Siap ditempel ke WhatsApp." : "Gagal menyalin otomatis. Silakan coba lagi.");
 });
 
 els.resetBtn.addEventListener("click", () => {
