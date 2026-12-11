@@ -32,3 +32,8 @@ Ubah file `data-keramik.json`:
 - Nat = ceil(jumlah dus x 0,25 kg per dus / 1 kg per bungkus).
 
 Harga mortar dan nat selalu memakai rentang pasar. Harga keramik bisa memakai rentang pasar atau harga manual per dus.
+
+## Kredit gambar
+
+Foto lantai keramik bermotif marble di hero: Unsplash, https://unsplash.com/s/photos/ceramic-floor
+Lisensi: https://unsplash.com/license (boleh dipakai gratis untuk keperluan komersial dan nonkomersial, tanpa wajib mencantumkan atribusi).
