@@ -32,10 +32,6 @@
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <div class="trust-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-          <span>Rumus Terverifikasi Praktik Tukang Lapangan</span>
-        </div>
         <h2>Hitung Kebutuhan Keramik Tanpa Takut Kurang atau Boros</h2>
         <p>Otomatis menghitung jumlah dus keramik beserta cadangan potongan, semen perekat (mortar), dan tepung nat—lengkap dengan referensi harga pasar maupun input harga survei toko Anda sendiri.</p>
         <img class="hero-tiles" src="assets/keramik-unsplash.webp" width="800" height="300" alt="" aria-hidden="true" fetchpriority="high" decoding="async" />
@@ -227,18 +223,20 @@
         </section>
 
         <section class="card" aria-labelledby="headingChecklist">
-          <div class="card-head card-head-actions">
+          <div class="card-head">
             <div>
               <h3 id="headingChecklist">Checklist Belanja ke Toko Bangunan</h3>
               <p class="card-sub">Centang barang yang sudah dibeli atau salin daftar untuk dikirim lewat WhatsApp.</p>
             </div>
+          </div>
+          <ul id="shoppingChecklist" class="checklist"></ul>
+          <p id="checklistEmpty" class="empty-note" hidden>Belum ada daftar belanja. Naikkan ukuran ruangan sampai kebutuhan terhitung.</p>
+          <div class="checklist-actions">
             <button id="copyChecklistBtn" type="button" class="btn-primary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
               <span>Salin Daftar Belanja</span>
             </button>
           </div>
-          <ul id="shoppingChecklist" class="checklist"></ul>
-          <p id="checklistEmpty" class="empty-note" hidden>Belum ada daftar belanja. Naikkan ukuran ruangan sampai kebutuhan terhitung.</p>
         </section>
 
         <section class="card" aria-labelledby="headingAlat">
